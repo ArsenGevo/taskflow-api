@@ -2,55 +2,122 @@
 
 ## Project Overview
 
-TaskFlow API is a backend project intended to provide RESTful services for task management.
+TaskFlow API is a Spring Boot backend application that provides RESTful services for task management.
 
-The project is currently in its initial setup phase.
+The project uses PostgreSQL for persistent storage and provides a Docker Compose environment for local development.
 
 ## Technology Stack
 
-The following technologies are planned for the project:
-
-- Java
+- Java 21
 - Spring Boot
-- Maven
+- Spring Data JPA
 - Spring Boot Actuator
+- Maven
+- PostgreSQL
+- Docker
+- Docker Compose
 
-Additional technologies and dependencies will be defined during the upcoming development stages.
+## Prerequisites
 
-## Project Status
+The following tools are required:
 
-**Status:** Initial repository setup
+- Docker Engine or Docker Desktop.
+- Docker Compose v2.
+- Git.
 
-The repository currently contains the initial project documentation and Git workflow conventions.
+Java and Maven do not need to be installed on the host. The application and all Maven commands run inside the Java container.
 
-Application development and environment configuration have not started yet.
+## Quick Start
+
+Create the local environment file:
+
+```bash
+cd docker
+cp .env.example .env
+```
+
+Review the database credentials and host UID/GID in `.env`, then start the environment:
+
+```bash
+docker compose up --build
+```
+
+The application will be available at:
+
+```text
+http://localhost:8080
+```
+
+PostgreSQL will be available at:
+
+```text
+localhost:5432
+```
+
+For detailed configuration and Docker commands, see [Docker Development Environment](docs/docker.md).
+
+## Running Tests
+
+When the Docker environment is running, execute the complete test suite inside the Java container:
+
+```bash
+cd docker
+docker compose exec taskflow-java ./mvnw test
+```
+
+## Building the Application
+
+Compile the project, run tests, and create the executable JAR inside the Java container:
+
+```bash
+cd docker
+docker compose exec taskflow-java ./mvnw clean package
+```
+
+The resulting artifact is created in the `target` directory.
 
 ## Repository Structure
 
 ```text
 taskflow-api/
-├── .gitignore
-├── README.md
-└── docs/
-    └── gitflow.md
+├── docker/
+│   ├── data/
+│   ├── sources/
+│   │   └── java/
+│   │       └── Dockerfile
+│   ├── .env.example
+│   └── docker-compose.yml
+├── docs/
+│   ├── docker.md
+│   └── gitflow.md
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   └── resources/
+│   └── test/
+│       └── java/
+├── pom.xml
+├── mvnw
+└── README.md
 ```
-
-The repository structure will be extended as the project develops.
 
 ## Development Workflow
 
-Development follows a branch-based Git workflow.
+Development follows a branch-based Git workflow:
 
-- The `main` branch serves as the primary project branch.
-- Each Jira task is implemented in a separate branch.
-- Branch names follow the format `SCRUM-XX-short-description`.
+- The `main` branch is the integration branch.
+- Each Jira task is implemented in a separate branch created from `main`.
+- Branch names include the corresponding Jira issue key.
 - Changes are submitted through Pull Requests.
-- Code Review approval is required before merging.
+- Code Review approval is required before merging into `main`.
 
-For detailed branching, commit, and Pull Request conventions, see [Git Flow](docs/gitflow.md).
+For detailed rules, see [Git Flow](docs/gitflow.md).
 
 ## Documentation
 
+- [Docker Development Environment](docs/docker.md) — Local environment configuration, services, volumes, commands, and troubleshooting.
 - [Git Flow](docs/gitflow.md) — Branching strategy, commit conventions, Pull Requests, and Code Review rules.
 
-Additional documentation will be added as the project evolves.
+## Project Status
+
+The project is under active development.
