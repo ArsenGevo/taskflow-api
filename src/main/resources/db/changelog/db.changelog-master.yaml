@@ -1,0 +1,6 @@
+# Every file in migrations/ is applied in alphabetical order (like Laravel's database/migrations).
+# Name files YYYY_MM_DD_HHMMSS_description.sql so the order is chronological.
+databaseChangeLog:
+  - includeAll:
+      path: db/changelog/migrations/
+      errorIfMissingOrEmpty: false

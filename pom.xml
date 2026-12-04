@@ -40,6 +40,10 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-liquibase</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
 
@@ -70,6 +74,27 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<!-- Migration CLI (status, rollback, tag...). Run inside taskflow-java: DB creds come from its env. -->
+			<plugin>
+				<groupId>org.liquibase</groupId>
+				<artifactId>liquibase-maven-plugin</artifactId>
+				<version>${liquibase.version}</version>
+				<configuration>
+					<!-- Same changelog path as Spring Boot uses, so changeset identities match. -->
+					<searchPath>src/main/resources</searchPath>
+					<changeLogFile>db/changelog/db.changelog-master.yaml</changeLogFile>
+					<url>jdbc:postgresql://${env.DB_HOST}:5432/${env.DB_NAME}</url>
+					<username>${env.DB_USER}</username>
+					<password>${env.DB_PASS}</password>
+				</configuration>
+				<dependencies>
+					<dependency>
+						<groupId>org.postgresql</groupId>
+						<artifactId>postgresql</artifactId>
+						<version>${postgresql.version}</version>
+					</dependency>
+				</dependencies>
 			</plugin>
 		</plugins>
 	</build>
