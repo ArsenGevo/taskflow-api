@@ -4,8 +4,8 @@ services:
             context: ./sources/java
             dockerfile: Dockerfile
             args:
-                USER_ID: ${HOST_UID}
-                GROUP_ID: ${HOST_GID}
+                USER_ID: ${HOST_UID:-1000}
+                GROUP_ID: ${HOST_GID:-1000}
         container_name: taskflow-java
         environment:
             DB_HOST: taskflow-db
